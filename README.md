@@ -29,5 +29,8 @@ the Narrows APT repository (`narrows-kids-apps`, `narrows-themes`,
 Debian 13 host/VM with live-build: see `PLAN.md`, `auto/config`,
 `config/package-lists/`, `scripts/test-qemu.sh`.
 
-## Support
-Donations/sponsorship help keep development and language content going.
+## Support / Donate
+Narrows Linux is free for Nations, schools and families. Sponsorship pays
+for development time, language content with fluent speakers, and testing
+hardware. Sponsor via the **Sponsor** button on GitHub, or contact
+support@uphilltech.ca. Donations are not tax-deductible.
