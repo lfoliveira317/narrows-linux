@@ -32,8 +32,8 @@ Manitoba is the birthplace of the Métis Nation. Red River carts, river-lot farm
 </div>
 <section style="max-width:900px;margin:2rem auto;text-align:left;background:#fff;border-radius:16px;padding:1.2rem 1.5rem;box-shadow:0 6px 20px rgba(90,60,20,.08)">
 <h2>🕰️ Timeline · Chronologie</h2>
-<p>🔊 <button style="display:inline;width:auto" onclick="speak(TL.en,'en-CA')">Listen English</button>
-<button style="display:inline;width:auto;background:#e07b1f" onclick="speak(TL.fr,'fr-CA')">Écouter en français</button></p>
+<p>🔊 <button style="display:inline;width:auto" onclick="playA('audio/timeline-en.mp3')">Listen English</button>
+<button style="display:inline;width:auto;background:#e07b1f" onclick="playA('audio/timeline-fr.mp3')">Écouter en français</button></p>
 <ul style="line-height:1.9">
 <li><b>Long ago</b> — First Peoples live across this land for thousands of years. / Les Premiers Peuples vivent sur ce territoire depuis des milliers d'années.</li>
 <li><b>1600s–1700s</b> — Fur trade; Métis Nation is born at Red River. / Traite des fourrures; naissance de la Nation métisse à la rivière Rouge.</li>
@@ -68,14 +68,16 @@ show();
 const FR={"Anishinaabe (Ojibwe)": "Peuples des lacs et des forêts du sud et de l'est. Célèbres pour le riz sauvage (manoomin) récolté en canot, les canots d'écorce de bouleau et les familles de clans (doodem). Les Nations du Traité 1 comprennent Brokenhead, Peguis, Sagkeeng, Roseau River, Long Plain, Sandy Bay et Swan Lake.", "Nehetho / Ininew (Cree)": "L'une des plus grandes nations autochtones du Canada, dans le nord du Manitoba. Chasseurs, pêcheurs et trappeurs de la forêt boréale; plusieurs parlent des dialectes cris écrits en syllabaires. Communautés : Norway House, Cross Lake, Oxford House et Split Lake.", "Anishininew (Oji-Cree)": "Peuples du pays des lacs du nord-est — les communautés d'Island Lake comme Garden Hill, Red Sucker Lake, St. Theresa Point et Wasagamack. Leur langue mélange des racines ojibwées et cries.", "Dakota Oyate": "Peuples de la prairie du sud-ouest et des grands troupeaux de bisons. Nations dakotas du Manitoba : Birdtail Sioux, Canupawakpa, Dakota Plains, Dakota Tipi et Sioux Valley — Wipazoka Wakpa en dakota.", "Denesuline (Dene)": "Peuples de la toundra du grand nord et du pays du caribou. Sayisi Dene (Tadoule Lake), Northlands Denesuline (Lac Brochet) et Barren Lands (Brochet) vivent là où la forêt rencontre la toundra.", "Métis Nation": "Le Manitoba est le berceau de la Nation métisse. Charrettes de la rivière Rouge, fermes en lots riverains, ceinture fléchée, violon et langue michif y sont nés. Louis Riel a mené le Manitoba dans la Confédération en 1870."};
 const TL={en:"Timeline. Long ago, First Peoples lived across this land for thousands of years. In the 1600s and 1700s, the fur trade came and the Métis Nation was born at Red River. In 1870, Louis Riel helped Manitoba join Canada. From 1871 to 1921, Treaties 1 to 11 were signed. Today, 63 First Nations and the Métis Nation shape Manitoba.",
 fr:"Chronologie. Il y a très longtemps, les Premiers Peuples vivaient sur ce territoire depuis des milliers d'années. Aux années 1600 et 1700, la traite des fourrures arrive et la Nation métisse naît à la rivière Rouge. En 1870, Louis Riel aide le Manitoba à entrer dans le Canada. De 1871 à 1921, les Traités 1 à 11 sont signés. Aujourd'hui, 63 Premières Nations et la Nation métisse façonnent le Manitoba."};
+const MAP={'Anishinaabe (Ojibwe)':'anishinaabe','Nehetho / Ininew (Cree)':'cree','Anishininew (Oji-Cree)':'oji-cree','Dakota Oyate':'dakota','Denesuline (Dene)':'dene','Métis Nation':'metis'};
+let curAudio=null;function playA(src){if(curAudio)curAudio.pause();curAudio=new Audio(src);curAudio.play();}
 function speak(t,lang){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.92;speechSynthesis.speak(u);}
 document.querySelectorAll('.card').forEach(c=>{const h=c.querySelector('h3').textContent.trim();
  const en=c.querySelector('div').childNodes; let txt=''; c.querySelector('div').childNodes.forEach(n=>{if(n.nodeType===3)txt+=n.textContent;});
  const d=document.createElement('p');
  d.innerHTML=`<button style="display:inline;width:auto" >🔊 English</button> <button style="display:inline;width:auto;background:#e07b1f">🔊 Français</button>`;
  const [b1,b2]=d.querySelectorAll('button');
- b1.onclick=()=>speak(h+'. '+txt.trim(),'en-CA');
- b2.onclick=()=>speak(h+'. '+(FR[h]||txt.trim()),'fr-CA');
+ b1.onclick=()=>playA('audio/'+MAP[h]+'-en.mp3');
+ b2.onclick=()=>playA('audio/'+MAP[h]+'-fr.mp3');
  const frp=document.createElement('p');frp.style.color='#5c7180';frp.textContent=FR[h]||'';
  c.querySelector('div').append(frp,d);});
 </script></body></html>
