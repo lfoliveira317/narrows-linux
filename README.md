@@ -32,5 +32,5 @@ Debian 13 host/VM with live-build: see `PLAN.md`, `auto/config`,
 ## Support / Donate
 Narrows Linux is free for Nations, schools and families. Sponsorship pays
 for development time, language content with fluent speakers, and testing
-hardware. Sponsor via the **Sponsor** button on GitHub, or contact
+hardware. Sponsor via the **Sponsor** button on GitHub, tip on [Ko-fi](https://ko-fi.com/uphilltech), or contact
 support@uphilltech.ca. Donations are not tax-deductible.
