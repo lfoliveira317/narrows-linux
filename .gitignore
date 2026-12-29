@@ -1,0 +1,7 @@
+*.iso
+*.img
+build/
+chroot/
+cache/
+binary/
+.tmp/

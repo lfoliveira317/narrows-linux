@@ -1,0 +1,12 @@
+# Language: syllabics fonts + input first; UI translation is phase 2
+locales
+keyboard-configuration
+console-setup
+fonts-noto-core
+fonts-noto-extra
+fonts-dejavu
+ibus
+ibus-m17n
+hunspell-en-ca
+hunspell-fr
+myspell-en-ca

@@ -1,0 +1,36 @@
+#!/bin/sh
+# narrows-theme <name> — set wallpaper + matching Xfce colors. Default: storytelling.
+set -eu
+NAME="${1:-storytelling}"
+F="/usr/share/narrows-linux/themes/$NAME.json"
+[ -f "$F" ] || { echo "themes: anishinaabe cree oji-cree dakota dene metis storytelling"; exit 1; }
+get() { python3 -c "import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])" "$F" "$1"; }
+WALL="/usr/share/backgrounds/narrows-linux/$(get wallpaper)"
+ACCENT="$(get accent)"; PANEL="$(get panel)"; TEXT="$(get text)"
+# wallpaper on all monitors/workspaces
+for p in $(xfconf-query -c xfce4-desktop -l | grep -E "last-image$"); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "$WALL"
+done
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image -s "$WALL" --create -t string 2>/dev/null || true
+# panel color
+for p in $(xfconf-query -c xfce4-panel -l | grep -E "background-rgba$"); do
+  python3 - "$PANEL" <<'PY' > /tmp/.narrows-rgba
+import sys
+h=sys.argv[1].lstrip('#'); print(*[int(h[i:i+2],16)/255 for i in (0,2,4)],0.92)
+PY
+  set -- $(cat /tmp/.narrows-rgba)
+  xfconf-query -c xfce4-panel -p "$p" -t double -s "$1" -t double -s "$2" -t double -s "$3" -t double -s "$4"
+done
+# GTK accent overrides
+mkdir -p "$HOME/.config/gtk-3.0"
+cat > "$HOME/.config/gtk-3.0/gtk.css" <<CSS
+/* Narrows Linux theme: $NAME */
+@define-color narrows_accent $ACCENT;
+@define-color narrows_panel $PANEL;
+@define-color narrows_text $TEXT;
+headerbar, .titlebar { background-color: $PANEL; color: $TEXT; }
+button.suggested-action { background-color: $ACCENT; color: white; }
+selection, *:selected { background-color: $ACCENT; color: white; }
+CSS
+echo "$NAME" > "$HOME/.config/narrows-theme"
+echo "Narrows theme: $(get label)"

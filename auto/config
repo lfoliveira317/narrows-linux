@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# live-build configuration — Debian 13 trixie, amd64, iso-hybrid (BIOS+UEFI)
+lb config noauto \
+    --distribution trixie \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --debian-installer none \
+    --bootappend-live "boot=live components locales=en_CA.UTF-8 keyboard-layouts=ca timezone=America/Winnipeg" \
+    --image-name "narrows-linux" \
+    --iso-volume "NARROWS_LINUX" \
+    --memtest none \
+    "${@}"

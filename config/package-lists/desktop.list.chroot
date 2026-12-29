@@ -1,0 +1,14 @@
+# Desktop + installer + firmware (verify names against trixie at first build)
+task-xfce-desktop
+lightdm
+calamares
+calamares-settings-debian
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-misc-nonfree
+intel-microcode
+amd64-microcode
+network-manager-gnome
+pipewire-audio

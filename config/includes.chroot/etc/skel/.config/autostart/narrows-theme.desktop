@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Narrows Theme (default)
+Exec=sh -c 'test -f ~/.config/narrows-theme || narrows-theme storytelling'
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

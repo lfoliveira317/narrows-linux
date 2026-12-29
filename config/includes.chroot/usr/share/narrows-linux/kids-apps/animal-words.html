@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal Words — Narrows Linux Kids</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fff8ec;color:#22303c;text-align:center;padding:2rem 1rem}
+h1{margin:.2rem}.sub{color:#5c7180}
+button{background:#2ea36b;color:#fff;border:0;border-radius:12px;padding:.8rem 1.4rem;font-size:1.05rem;font-weight:600;cursor:pointer;margin:.3rem}
+button.alt{background:#15917b}button:disabled{opacity:.45}
+.card{background:#ffffff;border:1px solid #f0dfc2;box-shadow:0 6px 20px rgba(90,60,20,.08);border-radius:20px;max-width:560px;margin:1.4rem auto;padding:2rem}
+.emoji{font-size:6rem;line-height:1.1}.word{font-size:2.6rem;font-weight:700;color:#0e7a5f}
+.syll{font-size:1.8rem;color:#e07b1f}.en{font-size:1.3rem;color:#40525f}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:560px;margin:1rem auto}
+.score{font-size:1.15rem;color:#e07b1f;min-height:1.6rem}a{color:#0e7a5f;font-weight:600}
+*,*::before,*::after{box-sizing:border-box}body{overflow-x:hidden}img{max-width:100%}@media(max-width:560px){.opts{grid-template-columns:1fr}.emoji{font-size:4.2rem}.word{font-size:2rem}button{width:100%;max-width:420px}.grid{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}}
+</style></head><body>
+<p><a href="../index.html">← Narrows Linux</a></p>
+<h1>🐾 Animal Words</h1>
+<p class="sub">Learn animal names in the languages of Manitoba. Tap a language, flip the cards, then play the quiz!</p>
+<div>
+<button onclick="setLang('cree')">Nehetho / Ininew (Cree)</button>
+<button onclick="setLang('ojibwe')">Anishinaabemowin (Ojibwe)</button>
+<button onclick="setLang('michif')">Michif (Métis)</button>
+</div>
+<div class="card">
+<div class="emoji" id="emoji">🐻</div>
+<div class="word" id="word">maskwa</div>
+<div class="syll" id="syll">ᒪᐢᑲᐧ</div>
+<div class="en" id="en">bear</div>
+<div style="margin-top:1rem">
+<button class="alt" onclick="move(-1)">← Back</button>
+<button onclick="speak()">🔊 Hear it</button>
+<button class="alt" onclick="move(1)">Next →</button>
+</div></div>
+<h2>🎮 Quiz: what does it mean?</h2>
+<div class="score" id="score"></div>
+<div class="card"><div class="word" id="qword"></div><div class="syll" id="qsyll"></div></div>
+<div class="opts" id="opts"></div>
+<p class="sub">Words checked against public dictionaries (Plains Cree, Ojibwe People's Dictionary, Michif sources).<br>
+Dakota, Denesuline and Anishininew word sets are coming with fluent speakers from those Nations — we don't guess their words.</p>
+<script>
+const DATA={
+cree:[["🐻","maskwa","ᒪᐢᑲᐧ","bear"],["🐺","mahihkan","ᒪᐦᐃᐦᑲᐣ","wolf"],["🦅","mikisiw","ᒥᑭᓯᐤ","eagle"],["🫎","mōswa","ᒨᓂᐧᐊ","moose"],["🦫","amisk","ᐊᒥᐢᐠ","beaver"],["🐟","kinosēw","ᑭᓄᓭᐤ","fish"],["🐴","mistatim","ᒥᐢᑕᑎᒼ","horse"],["🐶","atim","ᐊᑎᒼ","dog"]],
+ojibwe:[["🐻","makwa","","bear"],["🐺","ma'iingan","","wolf"],["🦅","migizi","","eagle"],["🫎","mooz","","moose"],["🦫","amik","","beaver"],["🦌","waawaashkeshi","","deer"],["🦉","gookooko'oo","","owl"],["🦆","zhiishiib","","duck"]],
+michif:[["🐺","aen loo","","wolf"],["🦫","aen kaastor","","beaver"],["🦊","aen rinaar","","fox"],["🦦","enn lootr","","otter"],["🐸","gornoyl","","frog"],["🦌","shevru","","deer"],["🐴","zhwal","","horse"],["🐟","pwasohn","","fish"]]
+};
+let lang='cree',i=0,score=0,asked=0,answer='';
+function show(){const a=DATA[lang][i];emoji.textContent=a[0];word.textContent=a[1];syll.textContent=a[2];en.textContent=a[3];}
+function move(d){i=(i+d+DATA[lang].length)%DATA[lang].length;show();}
+function setLang(l){lang=l;i=0;score=0;asked=0;show();quiz();}
+function speak(){try{const u=new SpeechSynthesisUtterance(DATA[lang][i][1]);u.rate=.75;speechSynthesis.speak(u);}catch(e){}}
+function quiz(){
+ const list=[...DATA[lang]];const q=list[Math.floor(Math.random()*list.length)];answer=q[3];
+ qword.textContent=q[1];qsyll.textContent=q[2];
+ const wrong=list.filter(a=>a[3]!==answer).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[q,...wrong].sort(()=>Math.random()-.5);
+ document.getElementById('opts').innerHTML=opts.map(a=>
+  `<button class="alt" onclick="pick(this,'${a[3]}')">${a[0]} ${a[3]}</button>`).join('');
+ scoreEl();
+}
+function pick(btn,val){asked++;if(val===answer){score++;btn.style.background='#2ea36b';}else{btn.style.background='#b03a3a';}
+ [...document.querySelectorAll('#opts button')].forEach(b=>b.disabled=true);
+ scoreEl();setTimeout(quiz,1300);}
+function scoreEl(){document.getElementById('score').textContent=asked?`⭐ Score: ${score} / ${asked}`:'';}
+show();quiz();
+</script></body></html>

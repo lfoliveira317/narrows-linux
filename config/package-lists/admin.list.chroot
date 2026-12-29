@@ -1,0 +1,10 @@
+# Updates, safety net, support tools
+unattended-upgrades
+apt-listchanges
+ufw
+timeshift
+openssh-server
+rsync
+htop
+curl
+ca-certificates

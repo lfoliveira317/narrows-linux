@@ -1,0 +1,7 @@
+/* Narrows Linux default theme: storytelling */
+@define-color narrows_accent #e08a3c;
+@define-color narrows_panel #2a1a2e;
+@define-color narrows_text #fdf3e3;
+headerbar, .titlebar { background-color: #2a1a2e; color: #fdf3e3; }
+button.suggested-action { background-color: #e08a3c; color: white; }
+selection, *:selected { background-color: #e08a3c; color: white; }

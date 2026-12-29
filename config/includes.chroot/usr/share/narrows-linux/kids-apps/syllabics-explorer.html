@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syllabics Explorer — Narrows Linux Kids</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fff8ec;color:#22303c;text-align:center;padding:2rem 1rem}
+.sub{color:#5c7180;max-width:640px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.7rem;max-width:760px;margin:1.4rem auto}
+.cell{background:#ffffff;border:1px solid #f0dfc2;box-shadow:0 6px 20px rgba(90,60,20,.08);border-radius:16px;padding:1rem .4rem;cursor:pointer;font-size:2.4rem}
+.cell small{display:block;font-size:1rem;color:#0e7a5f;margin-top:.3rem}
+.cell:hover,.cell.on{border-color:#f28c28;background:#fff0d6}
+.big{font-size:1.35rem;color:#e07b1f;min-height:2rem}
+button{background:#2ea36b;color:#fff;border:0;border-radius:12px;padding:.8rem 1.4rem;font-size:1.05rem;font-weight:600;cursor:pointer;margin:.3rem}
+button.alt{background:#15917b}a{color:#0e7a5f;font-weight:600}
+*,*::before,*::after{box-sizing:border-box}body{overflow-x:hidden}img{max-width:100%}@media(max-width:560px){.opts{grid-template-columns:1fr}.emoji{font-size:4.2rem}.word{font-size:2rem}button{width:100%;max-width:420px}.grid{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}}
+</style></head><body>
+<p><a href="../index.html">← Narrows Linux</a></p>
+<h1>✏️ Syllabics Explorer</h1>
+<p class="sub">Cree and Ojibwe can be written with syllabics — each symbol is a whole sound!
+Tap a symbol to see its sound. Notice how the shape turns for different vowels.</p>
+<div class="big" id="big">Tap a symbol!</div>
+<div class="grid" id="grid"></div>
+<h2>🎮 Match the sound</h2>
+<p class="sub" id="q"></p>
+<div id="opts"></div>
+<p class="big" id="score"></p>
+<script>
+const S=[["ᐊ","a"],["ᐃ","i"],["ᐅ","o"],["ᐁ","e"],
+["ᐸ","pa"],["ᐱ","pi"],["ᐳ","po"],["ᐯ","pe"],
+["ᑕ","ta"],["ᑎ","ti"],["ᑐ","to"],["ᑌ","te"],
+["ᑲ","ka"],["ᑭ","ki"],["ᑯ","ko"],["ᑫ","ke"],
+["ᒐ","cha"],["ᒋ","chi"],["ᒍ","cho"],["ᒉ","che"],
+["ᒪ","ma"],["ᒥ","mi"],["ᒧ","mo"],["ᒣ","me"],
+["ᓇ","na"],["ᓂ","ni"],["ᓄ","no"],["ᓀ","ne"],
+["ᓴ","sa"],["ᓯ","si"],["ᓱ","so"],["ᓭ","se"],
+["ᔭ","ya"],["ᔨ","yi"],["ᔪ","yo"],["ᔦ","ye"]];
+grid.innerHTML=S.map(([c,s])=>`<div class="cell" onclick="tap(this,'${c}','${s}')">${c}<small>${s}</small></div>`).join('');
+function tap(el,c,s){document.querySelectorAll('.cell').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+ big.textContent=`${c}  sounds like “${s}”`;
+ try{const u=new SpeechSynthesisUtterance(s);u.rate=.7;speechSynthesis.speak(u);}catch(e){}}
+let answer='',score=0,asked=0;
+function quiz(){const q=S[Math.floor(Math.random()*S.length)];answer=q[0];
+ document.getElementById('q').innerHTML=`Which symbol sounds like <b>“${q[1]}”</b>?`;
+ const wrong=S.filter(x=>x[0]!==answer).sort(()=>Math.random()-.5).slice(0,3);
+ opts.innerHTML=[q,...wrong].sort(()=>Math.random()-.5)
+  .map(x=>`<button class="alt" style="font-size:2rem" onclick="pick(this,'${x[0]}')">${x[0]}</button>`).join('');}
+function pick(btn,v){asked++;if(v===answer){score++;btn.style.background='#2ea36b';}else btn.style.background='#b03a3a';
+ document.getElementById('score').textContent=`⭐ Score: ${score} / ${asked}`;setTimeout(quiz,1200);}
+quiz();
+</script></body></html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrows Linux — Manitoba's community operating system (prototype)</title>
+<meta name="description" content="Narrows Linux: an offline-first Linux for Manitoba First Nation communities. Runs on old hardware, syllabics out of the box, no telemetry, no licence fees.">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff8ec;color:#22303c}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 8vw;background:#0b2236}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;padding:1rem 8vw 3rem}
+figure{margin:0;background:#ffffff;border:1px solid #f0dfc2;box-shadow:0 6px 20px rgba(90,60,20,.08);border-radius:14px;overflow:hidden}
+figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:.9rem 1.1rem;line-height:1.45;color:#40525f}
+figcaption strong{color:#0e7a5f;display:block;margin-bottom:.2rem}
+h1{color:#ffffff;text-shadow:0 2px 14px rgba(0,0,0,.5);font-size:clamp(2.6rem,7vw,5rem);margin:0 0 .5rem;letter-spacing:.02em}
+.tag{font-size:clamp(1.05rem,2.4vw,1.5rem);max-width:42rem;line-height:1.5;color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.badge{display:inline-block;background:rgba(255,255,255,.88);border:1px solid #ffffff;color:#0e7a5f;font-weight:700;border-radius:999px;padding:.25rem .8rem;font-size:.85rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;padding:3rem 8vw;background:#e8f6ef}
+.card{background:#ffffff;border:1px solid #f0dfc2;box-shadow:0 6px 20px rgba(90,60,20,.08);border-radius:14px;padding:1.4rem}
+.card h2{margin-top:0;font-size:1.15rem;color:#0e7a5f}
+section{padding:3rem 8vw;line-height:1.65;max-width:60rem}section h2{color:#0e7a5f;font-size:1.9rem}
+a.btn{display:inline-block;background:#f28c28;box-shadow:0 4px 14px rgba(242,140,40,.35);color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:10px;font-weight:600;margin-top:1.2rem}
+footer{padding:2rem 8vw;color:#6b7d89;font-size:.9rem;border-top:1px solid #f0dfc2;background:#fff2da}
+.syll{font-size:clamp(1.05rem,3.5vw,1.4rem);letter-spacing:.06em;color:#ffe9bd;text-shadow:0 1px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}
+
+.hero{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,30,42,.30),rgba(6,30,42,.72))}
+.hero-inner{position:relative;z-index:2}
+.caption{position:absolute;z-index:3;right:8vw;bottom:4.6rem;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6);font-size:1.05rem}
+.dots{position:absolute;z-index:3;left:8vw;bottom:2rem;display:flex;gap:.5rem}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.dot.on{background:#f28c28;border-color:#f28c28}
+.arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);color:#0e7a5f;border:0;border-radius:50%;width:46px;height:46px;font-size:1.4rem;cursor:pointer;font-weight:700}
+.arrow.prev{left:1.2rem}.arrow.next{right:1.2rem}
+@media(max-width:640px){.caption{right:1.2rem;bottom:4.2rem;font-size:.95rem}.arrow{display:none}}
+
+/* responsive fixes */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+nav{row-gap:.45rem}
+.hero{min-height:min(92svh,880px);padding:3.5rem clamp(1.1rem,8vw,7rem) 6.5rem}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));padding:1rem clamp(1.1rem,8vw,7rem) 3rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));padding:2.5rem clamp(1.1rem,8vw,7rem)}
+section{padding:2.5rem clamp(1.1rem,8vw,7rem);max-width:none}
+section>p,section>h2{max-width:60rem}
+#kids .grid{padding:1rem 0;background:transparent}
+.caption{max-width:min(70vw,34rem);text-align:right}
+@media(max-width:820px){
+ nav{padding:.7rem 1.1rem!important;gap:.8rem!important;font-size:.95rem}
+ .hero{min-height:78svh;padding-top:2.5rem}
+ .arrow{width:38px;height:38px;font-size:1.15rem}
+ .arrow.prev{left:.5rem}.arrow.next{right:.5rem}
+}
+@media(max-width:560px){
+ nav a{font-size:.9rem}
+ .hero{min-height:82svh;padding-bottom:7.5rem}
+ h1{font-size:clamp(2.2rem,11vw,3rem)}
+ .caption{left:1.1rem;right:1.1rem;bottom:3.6rem;text-align:left;max-width:none}
+ .dots{left:1.1rem;bottom:1.4rem}
+ a.btn{display:block;text-align:center}
+ .card{padding:1.1rem}
+ section h2{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+<nav style="position:sticky;top:0;z-index:10;background:rgba(255,248,236,.96);box-shadow:0 2px 14px rgba(90,60,20,.12);padding:.9rem 8vw;display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center">
+<strong style="color:#0e7a5f">Narrows Linux</strong>
+<a href="#communities" style="color:#22303c;text-decoration:none;font-weight:600">Communities</a>
+<a href="#kids" style="color:#22303c;text-decoration:none;font-weight:600">Kids &amp; Language</a>
+<a href="#schools" style="color:#22303c;text-decoration:none;font-weight:600">For Schools &amp; Band Offices</a>
+<a href="#pilot" style="color:#22303c;text-decoration:none;font-weight:600">Pilot</a>
+<a href="#faq" style="color:#22303c;text-decoration:none;font-weight:600">FAQ</a>
+<a href="#donate" style="color:#22303c;text-decoration:none;font-weight:600">Donate</a>
+<a href="mailto:support@uphilltech.ca" style="color:#0e7a5f;text-decoration:none;font-weight:700">support@uphilltech.ca</a>
+</nav>
+<header class="hero" id="hero">
+  <div class="slide on" style="background-image:url('assets/storytelling.jpg')" data-cap="Storytelling — where the waters meet"></div>
+  <div class="slide" style="background-image:url('assets/anishinaabe.jpg')" data-cap="Anishinaabe — wild rice harvest"></div>
+  <div class="slide" style="background-image:url('assets/cree.jpg')" data-cap="Nehetho / Ininew — ice fishing under the lights"></div>
+  <div class="slide" style="background-image:url('assets/oji-cree.jpg')" data-cap="Anishininew — geese over the lake"></div>
+  <div class="slide" style="background-image:url('assets/dakota.jpg')" data-cap="Dakota Oyate — bison prairie"></div>
+  <div class="slide" style="background-image:url('assets/dene.jpg')" data-cap="Denesuline — caribou country"></div>
+  <div class="slide" style="background-image:url('assets/metis.jpg')" data-cap="Métis — Red River cart"></div>
+  <div class="hero-inner">
+  <div><span class="badge">Prototype — Manitoba, Canada</span></div>
+  <h1>Narrows Linux</h1>
+  <p class="tag">Where the waters meet. An offline-first operating system built for Manitoba First Nation communities — on the computers you already have, in the languages of this land.</p>
+  <p class="syll">ᓀᐦᐃᔭᐍᐏᐣ &nbsp; ᐊᓂᔑᓈᐯᒧᐎᓐ &nbsp; ᐃᓄᒃᑎᑐᑦ</p>
+  <div><a class="btn" href="mailto:leandro.oliveira@uphilltech.ca?subject=Narrows%20Linux%20demo">Request a live demo</a></div>
+  </div>
+  <div class="caption" id="heroCap">Storytelling — where the waters meet</div>
+  <div class="dots" id="heroDots"></div>
+  <button class="arrow prev" onclick="heroGo(cur-1)" aria-label="Previous wallpaper">‹</button>
+  <button class="arrow next" onclick="heroGo(cur+1)" aria-label="Next wallpaper">›</button>
+</header>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0,timer;
+const dotsEl=document.getElementById('heroDots');
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i?'':' on');
+ d.setAttribute('aria-label','Wallpaper '+(i+1));d.onclick=()=>heroGo(i);dotsEl.appendChild(d);});
+function heroGo(i){cur=(i+slides.length)%slides.length;
+ slides.forEach((sl,j)=>sl.classList.toggle('on',j===cur));
+ [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+ document.getElementById('heroCap').textContent=slides[cur].dataset.cap;
+ clearInterval(timer);timer=setInterval(()=>heroGo(cur+1),5000);}
+timer=setInterval(()=>heroGo(cur+1),5000);
+</script>
+<div class="grid">
+  <div class="card"><h2>Works offline</h2><p>Installs and runs with no internet. Updates come from a small server in your own community when bandwidth is scarce.</p></div>
+  <div class="card"><h2>Old hardware welcome</h2><p>Designed for 2&nbsp;GB RAM laptops and donated desktops. No licence fees, no forced accounts, no telemetry.</p></div>
+  <div class="card"><h2>Syllabics out of the box</h2><p>Cree, Ojibwe, Oji-Cree, Dakota and Dene language support starts with fonts and keyboards — and grows with fluent speakers, paid for their work.</p></div>
+  <div class="card"><h2>Your data, your Nation</h2><p>Built around OCAP® principles: Ownership, Control, Access and Possession stay with the Nation. Each community can name and shape its own edition.</p></div>
+</div>
+<section id="communities" style="padding-bottom:0">
+  <h2>Every community sees itself</h2>
+  <p>Narrows Linux ships with wallpapers honouring the peoples of Manitoba — and each pilot Nation replaces them with its own artists' work for its own edition.</p>
+</section>
+<div class="gallery">
+  <figure><img src="assets/anishinaabe.jpg" alt="Wild rice harvest by canoe at dawn"><figcaption><strong>Anishinaabe</strong>Wild rice harvest by canoe, south &amp; east.</figcaption></figure>
+  <figure><img src="assets/cree.jpg" alt="Ice fishing under northern lights"><figcaption><strong>Nehetho / Ininew</strong>Ice fishing under the northern lights.</figcaption></figure>
+  <figure><img src="assets/oji-cree.jpg" alt="Fishing canoe and migrating geese at dawn"><figcaption><strong>Anishininew</strong>Lake fishing, geese migrating, northeast.</figcaption></figure>
+  <figure><img src="assets/dakota.jpg" alt="Bison on prairie grassland at golden hour"><figcaption><strong>Dakota Oyate</strong>Bison on southwest prairie grassland.</figcaption></figure>
+  <figure><img src="assets/dene.jpg" alt="Caribou crossing a tundra river"><figcaption><strong>Denesuline</strong>Caribou crossing a far-north tundra river.</figcaption></figure>
+  <figure><img src="assets/metis.jpg" alt="Red River cart and river lots at sunset"><figcaption><strong>Métis</strong>Red River cart, sash and river lots — Manitoba, birthplace of the Métis Nation.</figcaption></figure>
+  <figure><img src="assets/storytelling.jpg" alt="Storytelling around a campfire under the Milky Way"><figcaption><strong>Where the waters meet</strong>Storytelling around the fire, all communities together.</figcaption></figure>
+</div>
+<section id="kids">
+  <h2>Kids &amp; Language — learning apps included</h2>
+  <p>Every Narrows Linux computer ships with offline learning apps for kids, built to grow with each Nation's fluent speakers and Elders. Try the prototypes right here:</p>
+  <div class="grid" style="padding:1rem 0">
+    <div class="card"><h2>🐾 Animal Words</h2><p>Flashcards and a quiz in Cree, Anishinaabemowin and Michif — bear, wolf, eagle, moose and more, with syllabics.</p><p><a class="btn" href="apps/animal-words.html">Play Animal Words</a></p></div>
+    <div class="card"><h2>✏️ Syllabics Explorer</h2><p>Tap each syllabic symbol, hear its sound, and play match-the-sound. The writing system of Cree and Ojibwe, made friendly.</p><p><a class="btn" href="apps/syllabics-explorer.html">Play Syllabics Explorer</a></p></div>
+    <div class="card"><h2>🛶 History Quest</h2><p>Meet the Anishinaabe, Nehetho/Ininew, Anishininew, Dakota Oyate, Denesuline and Métis — then take the quiz.</p><p><a class="btn" href="apps/history-quest.html">Play History Quest</a></p></div>
+  </div>
+  <p>Coming with pilot Nations: Dakota, Denesuline and Anishininew word sets recorded by fluent speakers, Elder story recordings, seasonal land-based lessons, and each community's own history pages — owned by the Nation, never guessed by us.</p>
+</section>
+<section id="schools">
+  <h2>For schools &amp; band offices</h2>
+  <p><strong>Revive the computers you already have.</strong> Donated and aging laptops become fast, secure classroom and office machines — no licence fees, no forced accounts, no telemetry, and updates from a small local server so scarce bandwidth goes to learning, not downloads.</p>
+  <p><strong>Language first.</strong> Syllabics fonts and keyboards work out of the box in the browser, documents and file manager. Kids' language and history apps run fully offline.</p>
+  <p><strong>Your data stays yours.</strong> Built around OCAP® principles — Ownership, Control, Access and Possession — with local backups and rollback snapshots.</p>
+</section>
+<section id="pilot">
+  <h2>Be the pilot community</h2>
+  <p>We are looking for one Manitoba First Nation school or band office to pilot Narrows Linux: a live demo on your own hardware, your name and art on your edition, your language priorities first, and paid work for your fluent speakers and artists.</p>
+  <p><a class="btn" href="mailto:leandro.oliveira@uphilltech.ca?subject=Narrows%20Linux%20pilot">Request a live demo</a></p>
+</section>
+<section id="faq">
+  <h2>FAQ</h2>
+  <p><strong>Does it need internet?</strong> No. It installs and runs fully offline; updates sync from a local cache when a connection is available.</p>
+  <p><strong>What hardware?</strong> Designed for old laptops with 2&nbsp;GB of RAM and 15&nbsp;GB of disk.</p>
+  <p><strong>Who owns our edition?</strong> Your Nation — name, art, language content and data. Narrows Linux is the shared Manitoba banner; your edition is yours.</p>
+  <p><strong>What does it cost?</strong> The software is free and open. Pilot pricing for setup, training and support is discussed with each community — no surprises.</p>
+</section>
+<section>
+  <h2>Why “Narrows”?</h2>
+  <p>The Narrows of Lake Manitoba is where the name <em>Manitoba</em> itself comes from — <em>manito-wapow</em>, the strait of the spirit. It is shared geography for all 63 First Nations and five language groups of this province: a gateway where waters, peoples and languages meet.</p>
+  <h2>Status</h2>
+  <p>Narrows Linux is a working prototype (Debian-based, Xfce desktop, Calamares installer). Downloads open after the first ISO passes its offline-install and syllabics test matrix. Communities interested in piloting are invited to request a live demo on their own hardware.</p>
+  <p><em>Français : Narrows Linux est un prototype de système d'exploitation hors ligne, conçu pour les communautés des Premières Nations du Manitoba. Démonstration sur demande.</em></p>
+</section>
+<section id="donate">
+  <h2>❤️ Donate &amp; sponsor</h2>
+  <p>Narrows Linux is free for every community. Donations pay for what grants don't: fluent speakers recording language lessons, Indigenous artists, test laptops, USB sticks for offline installs, and support time for schools.</p>
+  <div class="grid" style="padding:1rem 0;background:transparent">
+    <div class="card"><h2>$5 / month</h2><p><strong>Friend of the Narrows</strong><br>Keeps downloads and updates flowing to communities.</p></div>
+    <div class="card"><h2>$25 / month</h2><p><strong>Language Keeper</strong><br>Helps pay fluent speakers to record words and stories for kids.</p></div>
+    <div class="card"><h2>$100 / month</h2><p><strong>Classroom Sponsor</strong><br>Helps revive a classroom of donated laptops for a community school.</p></div>
+  </div>
+  <p><a class="btn" href="mailto:support@uphilltech.ca?subject=I%20want%20to%20support%20Narrows%20Linux">Become a sponsor</a></p>
+  <p style="color:#5c7180">GitHub Sponsors and Open Collective links coming soon. Donations are not tax-deductible unless made through a registered charity partner — we'll always tell you plainly.</p>
+</section>
+<section id="support">
+  <h2>Support</h2>
+  <p>Questions, demo requests, or help with a Narrows Linux computer? Email us — a real person in Manitoba answers.</p>
+  <p><a class="btn" href="mailto:support@uphilltech.ca?subject=Narrows%20Linux%20support">✉️ support@uphilltech.ca</a></p>
+</section>
+<footer>Narrows Linux prototype · Built in Manitoba by Uphill Tech · Support: <a href="mailto:support@uphilltech.ca" style="color:#0e7a5f;font-weight:600">support@uphilltech.ca</a> · Pilot Nations own their name, art and language content.</footer>
+</body>
+</html>
